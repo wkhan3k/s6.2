@@ -1,6 +1,10 @@
-# D1 starter
+# Wave Rider: Santa Cruz Swell
 
-A minimal TypeScript/Vite browser project with Deno checks and GitHub Pages deployment.
+An incremental game for CMPM 121 (S6, revisiting D1). Click the wave button to catch waves, then spend them on upgrades like surfboards, otter scouts and storm swells that earn waves for you over time. Each upgrade gets 15% more expensive every time you buy it.
+
+This version was built with help from a programming agent (Claude). Each D1 step is its own commit.
+
+Run it locally with `deno task dev`. Run all checks with `deno task ci`.
 
 ## Credits
 
