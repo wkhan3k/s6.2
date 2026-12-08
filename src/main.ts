@@ -14,8 +14,10 @@ button.textContent = "🌊";
 
 app.append(heading, counterDisplay, rateDisplay, button);
 
-// Step 6: three upgrades with different costs and rates
-function makeUpgrade(name: string, cost: number, rate: number) {
+// Step 7: each purchase makes the next one 15% more expensive
+const PRICE_GROWTH = 1.15;
+function makeUpgrade(name: string, baseCost: number, rate: number) {
+  let cost = baseCost;
   let owned = 0;
   const upgradeButton = document.createElement("button");
   upgradeButton.addEventListener("click", () => {
@@ -23,12 +25,14 @@ function makeUpgrade(name: string, cost: number, rate: number) {
     counter -= cost;
     growthRate += rate;
     owned++;
+    cost *= PRICE_GROWTH;
     render();
   });
   app.append(document.createElement("br"), upgradeButton);
   return () => {
-    upgradeButton.textContent =
-      `${name}: +${rate}/sec for ${cost} waves (owned: ${owned})`;
+    upgradeButton.textContent = `${name}: +${rate}/sec for ${
+      cost.toFixed(1)
+    } waves (owned: ${owned})`;
     upgradeButton.disabled = counter < cost;
   };
 }
