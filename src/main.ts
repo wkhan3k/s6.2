@@ -4,13 +4,13 @@ let counter = 0;
 let growthRate = 0; // waves per second
 
 const heading = document.createElement("h1");
-heading.textContent = "Wave Rider";
+heading.textContent = "Wave Rider: Santa Cruz Swell";
 
 const counterDisplay = document.createElement("p");
 const rateDisplay = document.createElement("p");
 
 const button = document.createElement("button");
-button.textContent = "🌊";
+button.textContent = "🌊 Paddle out";
 
 app.append(heading, counterDisplay, rateDisplay, button);
 
@@ -38,9 +38,9 @@ function makeUpgrade(name: string, baseCost: number, rate: number) {
 }
 
 const upgradeRenders = [
-  makeUpgrade("A", 10, 0.1),
-  makeUpgrade("B", 100, 2),
-  makeUpgrade("C", 1000, 50),
+  makeUpgrade("🏄 Surfboard", 10, 0.1),
+  makeUpgrade("🏫 Surf School", 100, 2),
+  makeUpgrade("🌙 Moon Pull", 1000, 50),
 ];
 
 function render() {
