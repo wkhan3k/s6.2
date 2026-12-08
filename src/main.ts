@@ -2,33 +2,51 @@ const app = document.querySelector<HTMLElement>("#app")!;
 
 let counter = 0;
 let growthRate = 0; // waves per second
-const upgradeCost = 10;
 
 const heading = document.createElement("h1");
 heading.textContent = "Wave Rider";
 
 const counterDisplay = document.createElement("p");
+const rateDisplay = document.createElement("p");
 
 const button = document.createElement("button");
 button.textContent = "🌊";
 
-const upgradeButton = document.createElement("button");
-upgradeButton.textContent = `Buy upgrade (+1/sec) for ${upgradeCost} waves`;
+app.append(heading, counterDisplay, rateDisplay, button);
+
+// Step 6: three upgrades with different costs and rates
+function makeUpgrade(name: string, cost: number, rate: number) {
+  let owned = 0;
+  const upgradeButton = document.createElement("button");
+  upgradeButton.addEventListener("click", () => {
+    if (counter < cost) return;
+    counter -= cost;
+    growthRate += rate;
+    owned++;
+    render();
+  });
+  app.append(document.createElement("br"), upgradeButton);
+  return () => {
+    upgradeButton.textContent =
+      `${name}: +${rate}/sec for ${cost} waves (owned: ${owned})`;
+    upgradeButton.disabled = counter < cost;
+  };
+}
+
+const upgradeRenders = [
+  makeUpgrade("A", 10, 0.1),
+  makeUpgrade("B", 100, 2),
+  makeUpgrade("C", 1000, 50),
+];
 
 function render() {
   counterDisplay.textContent = `${counter.toFixed(2)} waves`;
-  upgradeButton.disabled = counter < upgradeCost;
+  rateDisplay.textContent = `${growthRate.toFixed(1)} waves/sec`;
+  upgradeRenders.forEach((renderUpgrade) => renderUpgrade());
 }
 
 button.addEventListener("click", () => {
   counter++;
-  render();
-});
-
-upgradeButton.addEventListener("click", () => {
-  if (counter < upgradeCost) return;
-  counter -= upgradeCost;
-  growthRate += 1;
   render();
 });
 
@@ -42,5 +60,4 @@ function tick(now: number) {
 }
 requestAnimationFrame(tick);
 
-app.append(heading, counterDisplay, button, upgradeButton);
 render();
