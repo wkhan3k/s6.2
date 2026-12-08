@@ -1,6 +1,7 @@
 const app = document.querySelector<HTMLElement>("#app")!;
 
 let counter = 0;
+const growthRate = 1; // waves per second
 
 const heading = document.createElement("h1");
 heading.textContent = "Wave Rider";
@@ -11,7 +12,7 @@ const button = document.createElement("button");
 button.textContent = "🌊";
 
 function render() {
-  counterDisplay.textContent = `${counter} waves`;
+  counterDisplay.textContent = `${counter.toFixed(2)} waves`;
 }
 
 button.addEventListener("click", () => {
@@ -19,11 +20,16 @@ button.addEventListener("click", () => {
   render();
 });
 
-// Step 3: one free wave every second
-setInterval(() => {
-  counter++;
+// Step 4: grow smoothly based on real elapsed time
+let lastTime = performance.now();
+function tick(now: number) {
+  const seconds = (now - lastTime) / 1000;
+  lastTime = now;
+  counter += growthRate * seconds;
   render();
-}, 1000);
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
 
 app.append(heading, counterDisplay, button);
 render();
