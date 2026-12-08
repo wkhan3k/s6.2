@@ -19,5 +19,11 @@ button.addEventListener("click", () => {
   render();
 });
 
+// Step 3: one free wave every second
+setInterval(() => {
+  counter++;
+  render();
+}, 1000);
+
 app.append(heading, counterDisplay, button);
 render();
