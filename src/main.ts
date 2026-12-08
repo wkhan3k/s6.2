@@ -3,6 +3,22 @@ const app = document.querySelector<HTMLElement>("#app")!;
 let counter = 0;
 let growthRate = 0; // waves per second
 
+// Step 7: each purchase makes the next one 15% more expensive
+const PRICE_GROWTH = 1.15;
+
+// Step 9: upgrades are described by data instead of hard-coded calls
+interface Item {
+  name: string;
+  cost: number;
+  rate: number;
+}
+
+const availableItems: Item[] = [
+  { name: "🏄 Surfboard", cost: 10, rate: 0.1 },
+  { name: "🏫 Surf School", cost: 100, rate: 2 },
+  { name: "🌙 Moon Pull", cost: 1000, rate: 50 },
+];
+
 const heading = document.createElement("h1");
 heading.textContent = "Wave Rider: Santa Cruz Swell";
 
@@ -14,39 +30,35 @@ button.textContent = "🌊 Paddle out";
 
 app.append(heading, counterDisplay, rateDisplay, button);
 
-// Step 7: each purchase makes the next one 15% more expensive
-const PRICE_GROWTH = 1.15;
-function makeUpgrade(name: string, baseCost: number, rate: number) {
-  let cost = baseCost;
-  let owned = 0;
-  const upgradeButton = document.createElement("button");
-  upgradeButton.addEventListener("click", () => {
-    if (counter < cost) return;
-    counter -= cost;
-    growthRate += rate;
-    owned++;
-    cost *= PRICE_GROWTH;
+const upgrades = availableItems.map((item) => {
+  const upgrade = {
+    item,
+    cost: item.cost,
+    owned: 0,
+    button: document.createElement("button"),
+  };
+  upgrade.button.addEventListener("click", () => {
+    if (counter < upgrade.cost) return;
+    counter -= upgrade.cost;
+    growthRate += item.rate;
+    upgrade.owned++;
+    upgrade.cost *= PRICE_GROWTH;
     render();
   });
-  app.append(document.createElement("br"), upgradeButton);
-  return () => {
-    upgradeButton.textContent = `${name}: +${rate}/sec for ${
-      cost.toFixed(1)
-    } waves (owned: ${owned})`;
-    upgradeButton.disabled = counter < cost;
-  };
-}
-
-const upgradeRenders = [
-  makeUpgrade("🏄 Surfboard", 10, 0.1),
-  makeUpgrade("🏫 Surf School", 100, 2),
-  makeUpgrade("🌙 Moon Pull", 1000, 50),
-];
+  app.append(document.createElement("br"), upgrade.button);
+  return upgrade;
+});
 
 function render() {
   counterDisplay.textContent = `${counter.toFixed(2)} waves`;
   rateDisplay.textContent = `${growthRate.toFixed(1)} waves/sec`;
-  upgradeRenders.forEach((renderUpgrade) => renderUpgrade());
+  for (const upgrade of upgrades) {
+    upgrade.button.textContent =
+      `${upgrade.item.name}: +${upgrade.item.rate}/sec for ${
+        upgrade.cost.toFixed(1)
+      } waves (owned: ${upgrade.owned})`;
+    upgrade.button.disabled = counter < upgrade.cost;
+  }
 }
 
 button.addEventListener("click", () => {
